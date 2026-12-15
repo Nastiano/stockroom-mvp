@@ -111,6 +111,7 @@ export function App({ repo }: { repo: Repository }) {
             </div>
 
             <div className="grid items-start gap-5 lg:grid-cols-[2fr_1fr]">
+              <h2 className="sr-only">{m.totals.products}</h2>
               <ul className="grid gap-3" aria-label={m.totals.products}>
                 {visible.map((product) => (
                   <ProductRow
