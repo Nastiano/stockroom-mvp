@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* Stockroom — "warehouse label": kraft paper, black print, safety-yellow labels. */
+@theme {
+  --font-sans: 'IBM Plex Sans Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-kraft: #e9e2d0;
+  --color-paper: #f7f3e8;
+  --color-ink: #1a1a17;
+  --color-muted: #585446;
+  --color-line: #cfc6ad;
+  --color-safety: #ffc20e;
+  --color-alarm: #c3271b;
+  --color-ok: #2b5f3b;
+  --color-frame: #f5f4f0;
+}
+
+html {
+  background: var(--color-kraft);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Kraft fibre: a faint diagonal weave. */
+body {
+  min-height: 100svh;
+  background-image: repeating-linear-gradient(45deg, rgb(26 26 23 / 0.025) 0 2px, transparent 2px 7px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(26 26 23 / 0.5);
+}
+
+/* Low stock gauge: hazard stripes. */
+.hazard {
+  background: repeating-linear-gradient(-45deg, var(--color-ink) 0 6px, var(--color-safety) 6px 12px);
+}
