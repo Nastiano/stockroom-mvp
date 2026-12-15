@@ -34,7 +34,7 @@ describe('stock logic', () => {
 
   it('exports CSV with quoting and a BOM', () => {
     const csv = productsCsv([{ id: 'x', sku: 'A-1', name: 'Pipe, "large"', category: 'Plumbing', minStock: 2, stock: 1 }])
-    expect(csv).toBe('﻿SKU,Name,Category,Stock,Min stock,Low stock\r\nA-1,"Pipe, ""large""",Plumbing,1,2,yes\r\n')
+    expect(csv).toBe('\uFEFFSKU,Name,Category,Stock,Min stock,Low stock\r\nA-1,"Pipe, ""large""",Plumbing,1,2,yes\r\n')
   })
 })
 

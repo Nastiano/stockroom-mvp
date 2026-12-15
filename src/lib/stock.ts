@@ -57,7 +57,7 @@ export function productsCsv(products: readonly Product[]): string {
   }
   const rows = [['SKU', 'Name', 'Category', 'Stock', 'Min stock', 'Low stock']]
   for (const p of products) rows.push([p.sku, p.name, p.category, String(p.stock), String(p.minStock), isLow(p) ? 'yes' : 'no'])
-  return '﻿' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
+  return '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
 }
 
 export const movementsFor = (movements: readonly Movement[], productId: string | null) =>
