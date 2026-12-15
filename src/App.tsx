@@ -1,5 +1,5 @@
 import { Download, Plus, RotateCcw, Search } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FrameBar } from './components/FrameBar.tsx'
 import { MovementDialog } from './components/MovementDialog.tsx'
 import { ProductDialog } from './components/ProductDialog.tsx'
@@ -25,6 +25,12 @@ export function App({ repo }: { repo: Repository }) {
   const [moving, setMoving] = useState<{ product: Product; kind: MovementKind } | null>(null)
   const [historyFor, setHistoryFor] = useState<string | null>(null)
   const [message, setMessage] = useState('')
+  // Status messages stay readable for a few seconds, then clear (the live region already announced them).
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [message])
   const visible = useMemo(() => filterProducts(stock.products, filters), [stock.products, filters])
   const sum = totals(stock.products)
   const cats = categories(stock.products)
